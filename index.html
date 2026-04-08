@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedro Henrique Chiarotto — Portfólio</title>
+    <meta name="description" content="Portfólio de Caio — dashboards, aplicações web e projetos de dados." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./assets/js/tailConfig.js"></script>
+    <script src="./assets/js/theme.js"></script>
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+</head>
+
+<body class="bg-white text-slate-800 dark:bg-transparent dark:text-slate-100">
+    <!-- ===== Header / Navbar ===== -->
+    <header
+        class="sticky top-0 z-50 backdrop-blur bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/70 dark:border-slate-800/70">
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <a href="#home" class="group inline-flex items-center gap-2">
+                    <img src="assets/images/minha-foto.png" alt="Logo Pedro Chiarotto"
+                        class="h-9 w-9 rounded-xl object-cover shadow-soft">
+                    <span class="font-semibold tracking-tight">Pedro Chiarotto</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#projetos" class="nav-link" data-i18n="nav.projects">Projetos</a>
+                    <a href="#sobre" class="nav-link" data-i18n="nav.about">Sobre</a>
+                    <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+                    <a href="#contato" class="nav-link" data-i18n="nav.contact">Contato</a>
+
+                    <div class="lang-switcher" data-i18n-aria-label="lang.select" aria-label="Selecionar idioma">
+                        <button type="button" class="lang-btn active" data-lang="pt-BR">PT-BR</button>
+                        <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    </div>
+
+                    <button data-theme-toggle id="themeToggle"
+                        class="rounded-lg px-3 py-2 ring-1 ring-slate-200 dark:ring-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition"
+                        data-i18n-aria-label="theme.toggle" aria-label="Alternar tema">
+                        <svg data-sun class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21M6.636 18.364l1.591-1.591M3 12h2.25m.386-6.364l1.591 1.591M12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5z" />
+                        </svg>
+                        <svg data-moon class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M21.752 15.002A9.718 9.718 0 0112 21.75a9.75 9.75 0 01-9.75-9.75 9.718 9.718 0 016.748-9.252.75.75 0 01.908.917 7.5 7.5 0 009.179 9.18.75.75 0 011.667.157z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <button id="menuBtn"
+                    class="md:hidden inline-flex items-center justify-center rounded-lg p-2 ring-1 ring-slate-200 dark:ring-slate-800"
+                    data-i18n-aria-label="menu.open" aria-label="Abrir menu">
+                    <svg id="iconOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800 py-3">
+                <div class="flex flex-col gap-2">
+                    <a class="px-2 py-2 rounded hover:bg-slate-100 dark:hover:bg-slate-900" href="#projetos"
+                        data-i18n="nav.projects">Projetos</a>
+                    <a class="px-2 py-2 rounded hover:bg-slate-100 dark:hover:bg-slate-900" href="#sobre"
+                        data-i18n="nav.about">Sobre</a>
+                    <a class="px-2 py-2 rounded hover:bg-slate-100 dark:hover:bg-slate-900" href="#skills"
+                        data-i18n="nav.skills">Skills</a>
+                    <a class="px-2 py-2 rounded hover:bg-slate-100 dark:hover:bg-slate-900" href="#contato"
+                        data-i18n="nav.contact">Contato</a>
+
+                    <button data-theme-toggle id="themeToggleMobile"
+                        class="mt-2 w-fit rounded-lg px-3 py-2 text-sm ring-1 ring-slate-200 dark:ring-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition"
+                        data-i18n-aria-label="theme.toggle" aria-label="Alternar tema">
+                        <svg data-sun class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21M6.636 18.364l1.591-1.591M3 12h2.25m.386-6.364l1.591 1.591M12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5z" />
+                        </svg>
+                        <svg data-moon class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M21.752 15.002A9.718 9.718 0 0112 21.75a9.75 9.75 0 01-9.75-9.75 9.718 9.718 0 016.748-9.252.75.75 0 01.908.917 7.5 7.5 0 009.179 9.18.75.75 0 011.667.157z" />
+                        </svg>
+                    </button>
+
+                    <div class="lang-switcher-mobile" data-i18n-aria-label="lang.select" aria-label="Selecionar idioma">
+                        <button type="button" class="lang-btn active" data-lang="pt-BR">PT-BR</button>
+                        <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section id="home" class="relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs ring-1 ring-brand-300/60 dark:ring-brand-700/60 bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 mb-4">
+                        <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                        <span data-i18n="hero.badge">Disponível para novos projetos</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight"
+                        data-i18n-html="hero.title">
+                        Dashboards e Aplicações<br><span class="text-brand-600 dark:text-brand-400">que geram
+                            resultado</span>
+                    </h1>
+
+                    <p class="mt-4 text-slate-600 dark:text-slate-300 max-w-prose" data-i18n="hero.text">
+                        Sou analista de sistemas especializado em construir dashboards e apps com foco em logística,
+                        analytics e operações. Aqui estão alguns trabalhos e experimentos recentes.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#projetos"
+                            class="inline-flex items-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 shadow-soft">
+                            <span data-i18n="hero.ctaProjects">Ver projetos</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+
+                        <a href="#contato"
+                            class="inline-flex items-center gap-2 rounded-xl px-4 py-3 ring-1 ring-slate-300 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900"
+                            data-i18n="hero.ctaContact">Entrar em contato</a>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="relative">
+                        <div class="absolute inset-0 rounded-full bg-brand-500/20 blur-3xl scale-110"></div>
+
+                        <img src="assets/images/minha-foto.png" alt="Foto de Pedro Chiarotto"
+                            class="relative h-64 w-64 sm:h-72 sm:w-72 lg:h-80 lg:w-80 rounded-full object-cover border-4 border-white dark:border-slate-900 shadow-soft">
+
+                        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0
+                        rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800
+                        px-4 py-2 text-sm font-medium shadow-soft whitespace-nowrap" data-i18n="hero.stack">
+                            Desenvolvedor C# • Python
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Projetos ===== -->
+    <section id="projetos" class="py-20 sm:py-24 bg-slate-50 dark:bg-slate-900/40">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="projects.title">Projetos em
+                    destaque</h2>
+                <p class="text-slate-600 dark:text-slate-300 mt-2" data-i18n="projects.subtitle">
+                    Separei os projetos por área para facilitar a navegação.
+                </p>
+            </div>
+
+            <div class="projects-groups">
+                <section class="carousel-section">
+                    <div class="carousel-header">
+                        <div>
+                            <span class="section-kicker" data-i18n="projects.area1">Área 01</span>
+                            <h3 class="carousel-title" data-i18n="projects.dashboards.title">Dashboards</h3>
+                            <p class="carousel-subtitle" data-i18n="projects.dashboards.subtitle">
+                                Projetos focados em indicadores, analytics e tomada de decisão.
+                            </p>
+                        </div>
+
+                        <div class="carousel-controls">
+                            <button type="button" class="carousel-arrow" data-carousel-prev="dashboards"
+                                data-i18n-aria-label="common.prevProject" aria-label="Projeto anterior">&#8592;</button>
+                            <button type="button" class="carousel-arrow" data-carousel-next="dashboards"
+                                data-i18n-aria-label="common.nextProject" aria-label="Próximo projeto">&#8594;</button>
+                        </div>
+                    </div>
+
+                    <div class="project-carousel" data-carousel="dashboards">
+                        <div class="project-carousel-viewport">
+                            <div class="project-carousel-track">
+                                <article class="project-slide">
+                                    <div class="project-slide-image"
+                                        style="background-image:url('https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1200&auto=format&fit=crop');">
+                                    </div>
+                                    <div class="project-slide-content">
+                                        <div class="project-slide-tags">
+                                            <span class="badge" data-i18n="projects.p1.tag1">Dashboard</span>
+                                            <span class="badge-ghost" data-i18n="projects.p1.tag2">PMO</span>
+                                            <span class="badge-ghost" data-i18n="projects.p1.tag3">Power BI / Web</span>
+                                        </div>
+
+                                        <h4 class="project-slide-title" data-i18n="projects.p1.title">PMO — Portfolio
+                                            &amp; Delivery Health</h4>
+                                        <p class="project-slide-text" data-i18n="projects.p1.text">
+                                            Painel executivo com visão de portfólio, status RAG, roadmap, custos, riscos
+                                            e KPIs de entrega.
+                                        </p>
+
+                                        <ul class="project-slide-list">
+                                            <li data-i18n="projects.p1.li1">Visão consolidada de programas, projetos e
+                                                squads</li>
+                                            <li data-i18n="projects.p1.li2">Indicadores de prazo, custos, riscos e
+                                                capacidade</li>
+                                            <li data-i18n="projects.p1.li3">Drill-down por área, owner e criticidade
+                                            </li>
+                                        </ul>
+
+                                        <div class="project-slide-actions">
+                                            <a class="btn-primary" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.viewDemo">Ver demo</a>
+                                            <a class="btn-ghost" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.case">Case</a>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="project-slide">
+                                    <div class="project-slide-image"
+                                        style="background-image:url('https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop');">
+                                    </div>
+                                    <div class="project-slide-content">
+                                        <div class="project-slide-tags">
+                                            <span class="badge" data-i18n="projects.p2.tag1">Dashboard</span>
+                                            <span class="badge-ghost" data-i18n="projects.p2.tag2">Financeiro</span>
+                                            <span class="badge-ghost" data-i18n="projects.p2.tag3">Transportadora</span>
+                                        </div>
+
+                                        <h4 class="project-slide-title" data-i18n="projects.p2.title">Receita vs Custos
+                                            — Transportadora</h4>
+                                        <p class="project-slide-text" data-i18n="projects.p2.text">
+                                            Dashboard para leitura de margem, custos operacionais e desempenho
+                                            financeiro.
+                                        </p>
+
+                                        <ul class="project-slide-list">
+                                            <li data-i18n="projects.p2.li1">Comparativo entre receita, custos e
+                                                lucratividade</li>
+                                            <li data-i18n="projects.p2.li2">Curva ABC de clientes e visão de margem</li>
+                                            <li data-i18n="projects.p2.li3">Exportações e apoio à tomada de decisão</li>
+                                        </ul>
+
+                                        <div class="project-slide-actions">
+                                            <a class="btn-primary" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.viewDemo">Ver demo</a>
+                                            <a class="btn-ghost" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.code">Código</a>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="carousel-section">
+                    <div class="carousel-header">
+                        <div>
+                            <span class="section-kicker" data-i18n="projects.area2">Área 02</span>
+                            <h3 class="carousel-title" data-i18n="projects.dev.title">Desenvolvimento</h3>
+                            <p class="carousel-subtitle" data-i18n="projects.dev.subtitle">
+                                Aplicações, automações e produtos com foco em operação e experiência.
+                            </p>
+                        </div>
+
+                        <div class="carousel-controls">
+                            <button type="button" class="carousel-arrow" data-carousel-prev="desenvolvimento"
+                                data-i18n-aria-label="common.prevProject" aria-label="Projeto anterior">&#8592;</button>
+                            <button type="button" class="carousel-arrow" data-carousel-next="desenvolvimento"
+                                data-i18n-aria-label="common.nextProject" aria-label="Próximo projeto">&#8594;</button>
+                        </div>
+                    </div>
+
+                    <div class="project-carousel" data-carousel="desenvolvimento">
+                        <div class="project-carousel-viewport">
+                            <div class="project-carousel-track">
+                                <article class="project-slide">
+                                    <div class="project-slide-image"
+                                        style="background-image:url('https://images.unsplash.com/photo-1543465077-db45d34b88a5?q=80&w=1200&auto=format&fit=crop');">
+                                    </div>
+                                    <div class="project-slide-content">
+                                        <div class="project-slide-tags">
+                                            <span class="badge" data-i18n="projects.p4.tag1">Aplicação</span>
+                                            <span class="badge-ghost" data-i18n="projects.p4.tag2">Logística</span>
+                                            <span class="badge-ghost">C# / .NET</span>
+                                        </div>
+
+                                        <h4 class="project-slide-title" data-i18n="projects.p4.title">Cronograma de
+                                            Expedição</h4>
+                                        <p class="project-slide-text" data-i18n="projects.p4.text">
+                                            Aplicação para planejamento de expedições, atualização de status e alertas
+                                            operacionais em tempo quase real.
+                                        </p>
+
+                                        <ul class="project-slide-list">
+                                            <li data-i18n="projects.p4.li1">Fluxo operacional com feedback visual</li>
+                                            <li data-i18n="projects.p4.li2">Atualização de status e alertas de operação
+                                            </li>
+                                            <li data-i18n="projects.p4.li3">Integração com dados e interface customizada
+                                            </li>
+                                        </ul>
+
+                                        <div class="project-slide-actions">
+                                            <a class="btn-primary" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.viewDemo">Ver demo</a>
+                                            <a class="btn-ghost" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.case">Case</a>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="project-slide">
+                                    <div class="project-slide-image"
+                                        style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop');">
+                                    </div>
+                                    <div class="project-slide-content">
+                                        <div class="project-slide-tags">
+                                            <span class="badge" data-i18n="projects.p5.tag1">Aplicação</span>
+                                            <span class="badge-ghost" data-i18n="projects.p5.tag2">Integrações</span>
+                                            <span class="badge-ghost" data-i18n="projects.p5.tag3">Automação</span>
+                                        </div>
+
+                                        <h4 class="project-slide-title" data-i18n="projects.p5.title">Agente de
+                                            Monitoramento de Jobs</h4>
+                                        <p class="project-slide-text" data-i18n="projects.p5.text">
+                                            Solução para monitorar pipelines, resumir falhas e distribuir insights
+                                            automaticamente.
+                                        </p>
+
+                                        <ul class="project-slide-list">
+                                            <li data-i18n="projects.p5.li1">Coleta de falhas em pipelines</li>
+                                            <li data-i18n="projects.p5.li2">Resumo automatizado para o time</li>
+                                            <li data-i18n="projects.p5.li3">Integração com Jenkins, Teams e serviços
+                                                internos</li>
+                                        </ul>
+
+                                        <div class="project-slide-actions">
+                                            <a class="btn-primary" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.viewDemo">Ver demo</a>
+                                            <a class="btn-ghost" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.code">Código</a>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="project-slide">
+                                    <div class="project-slide-image"
+                                        style="background-image:url('assets/images/SolarSmart.jpg');"></div>
+                                    <div class="project-slide-content">
+                                        <div class="project-slide-tags">
+                                            <span class="badge" data-i18n="projects.p6.tag1">Aplicação</span>
+                                            <span class="badge-ghost" data-i18n="projects.p6.tag2">Frontend</span>
+                                            <span class="badge-ghost">Java + Spring</span>
+                                        </div>
+
+                                        <h4 class="project-slide-title" data-i18n="projects.p6.title">Smart Solar</h4>
+                                        <p class="project-slide-text" data-i18n="projects.p6.text">
+                                            Plataforma web para cálculo de ROI e gerenciamento de catálogo de painéis
+                                            solares.
+                                        </p>
+
+                                        <ul class="project-slide-list">
+                                            <li data-i18n="projects.p6.li1">Catálogo com filtros e autenticação</li>
+                                            <li data-i18n="projects.p6.li2">Calculadora de ROI</li>
+                                            <li data-i18n="projects.p6.li3">Integração com API e experiência responsiva
+                                            </li>
+                                        </ul>
+
+                                        <div class="project-slide-actions">
+                                            <a class="btn-primary" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.viewDemo">Ver demo</a>
+                                            <a class="btn-ghost" href="#" target="_blank" rel="noopener"
+                                                data-i18n="common.repo">Repo</a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== Sobre ===== -->
+    <section id="sobre" class="py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="about.title">Sobre mim</h2>
+
+                <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="about.text">
+                    Sou desenvolvedor no Brasil, atuando com engenharia de software, dados e IA. Tenho experiência em
+                    logística, planejamento de carga 3D, integrações (Teams/Jenkins), e construção de dashboards (Power
+                    BI e web) com foco em tomada de decisão.
+                </p>
+
+                <ul class="mt-6 space-y-3 text-slate-700 dark:text-slate-300">
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 inline-block h-2 w-2 rounded-full bg-brand-600"></span>
+                        <span data-i18n="about.li1">Stack: Python, JS, Tailwind, Power BI.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 inline-block h-2 w-2 rounded-full bg-brand-600"></span>
+                        <span data-i18n="about.li2">Interesse: agentes de IA, otimização de rotas e automação de
+                            processos.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 inline-block h-2 w-2 rounded-full bg-brand-600"></span>
+                        <span data-i18n="about.li3">Trabalho remoto, foco em entregas de alto impacto.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+                <div
+                    class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft">
+                    <p class="text-4xl font-extrabold">7+ <span class="text-lg font-semibold align-top"
+                            data-i18n="about.stats.yearsUnit">anos</span></p>
+                    <p class="mt-2 text-slate-600 dark:text-slate-300" data-i18n="about.stats.yearsText">Experiência
+                        combinando produto, dados e engenharia.</p>
+                </div>
+
+                <div
+                    class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft">
+                    <p class="text-4xl font-extrabold">10+ <span class="text-lg font-semibold align-top"
+                            data-i18n="about.stats.projectsUnit">projetos</span></p>
+                    <p class="mt-2 text-slate-600 dark:text-slate-300" data-i18n="about.stats.projectsText">Dashboards e
+                        apps entregues/mentorados.</p>
+                </div>
+
+                <div
+                    class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft sm:col-span-2">
+                    <p class="text-4xl font-extrabold" data-i18n="about.stats.domainsTitle">Logística • Analytics • IA
+                    </p>
+                    <p class="mt-2 text-slate-600 dark:text-slate-300" data-i18n="about.stats.domainsText">Domínios
+                        principais e onde posso ajudar mais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="py-20 sm:py-24 bg-slate-50 dark:bg-slate-900/40">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto mb-14 text-center">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="skills.title">Skills</h2>
+            </div>
+
+            <div class="skills-marquee">
+                <div class="skills-marquee-track">
+                    <div class="skills-marquee-group">
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/python.png" alt="Python">
+                            <span>Python</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/Microsoft_.NET_logo.png" alt=".NET">
+                            <span>.NET</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/copilot-studio.png" alt="Microsoft Copilot Studio">
+                            <span>Microsoft Copilot Studio</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/PowerBi.png" alt="Power BI">
+                            <span>Power BI</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/AspNet.png" alt="ASP.NET Core">
+                            <span>ASP.NET Core</span>
+                        </div>
+                    </div>
+
+
+
+                    <div class="skills-marquee-group">
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/python.png" alt="Python">
+                            <span>Python</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/Microsoft_.NET_logo.png" alt=".NET">
+                            <span>.NET</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/copilot-studio.png" alt="Microsoft Copilot Studio">
+                            <span>Microsoft Copilot Studio</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/PowerBi.png" alt="Power BI">
+                            <span>Power BI</span>
+                        </div>
+
+                        <div class="skill-logo-item">
+                            <img src="./assets/images/skills/AspNet.png" alt="ASP.NET Core">
+                            <span>ASP.NET Core</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ===== Contato ===== -->
+    <section id="contato" class="py-20 sm:py-24">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="contact.title">Bora construir algo
+                juntos?</h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-300" data-i18n="contact.text">
+                Fale comigo sobre projetos, freelas ou parcerias. Respondo rápido!
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a href="mailto:phchiarotto@gmail.com" class="btn-ghost" data-i18n="contact.email">E-mail</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn-ghost"
+                    data-i18n="contact.linkedin">LinkedIn</a>
+                <a href="https://github.com/pedrochiarotto" target="_blank" rel="noopener" class="btn-ghost"
+                    data-i18n="contact.github">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800">
+        <div
+            class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+                © <span id="year"></span> <span data-i18n="footer.rights">Pedro — Todos os direitos reservados.</span>
+            </p>
+            <div class="text-xs text-slate-500" data-i18n="footer.madeWith">Feito com Tailwind + JavaScript</div>
+        </div>
+    </footer>
+
+
+    <script src="./assets/js/app.js" defer></script>
+</body>
+
+</html>
